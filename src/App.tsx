@@ -54,7 +54,7 @@ export default function App() {
         <ScholarshipsAdmissions onOpenModal={handleOpenModal} />
 
         {/* 13, 14 & 15. Student Testimonials, Latest News & Events, and FAQs */}
-        <TestimonialsNewsFaq />
+        <TestimonialsNewsFaq onOpenModal={handleOpenModal} />
 
         {/* 16 & 17. Contact Us (Map + Enquiry Form) & Complete University Footer */}
         <ContactAndFooter onOpenModal={handleOpenModal} />

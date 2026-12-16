@@ -17,20 +17,26 @@ export function LearningLabsSection({ onOpenModal }: LearningLabsSectionProps) {
   return (
     <section
       id="facilities"
-      className="relative border-y border-[#D8C7A0]/50 bg-[#F1ECE1] py-18 lg:py-24"
+      className="relative overflow-hidden border-y border-[#D8B970]/45 espresso-panel-mesh py-18 text-[#FCF9F2] lg:py-24"
     >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        {/* Sunlit Editorial Split Header */}
+      {/* Subtle Architectural Gold Hairline Sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hero-vertical-sheen opacity-45"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        {/* Editorial Split Header */}
         <div className="grid items-end gap-6 lg:grid-cols-12">
           <Reveal direction="left" className="lg:col-span-7">
             <div className="flex items-center gap-3">
-              <span className="text-[11px] font-bold tracking-[0.22em] text-[#967227] uppercase">
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#E8D29B] uppercase">
                 Industry-Oriented Practical Education
               </span>
-              <span className="h-[1px] w-14 bg-[#C9A452]" />
+              <span className="h-[1px] w-14 bg-gradient-to-r from-[#DFC076] to-transparent" />
             </div>
-            <h2 className="mt-3 font-editorial text-4xl font-semibold leading-[1.08] text-[#0F3524] sm:text-5xl">
-              Learning Beyond <span className="italic text-[#4E3323]">Classrooms</span>
+            <h2 className="mt-3 font-editorial text-4xl font-semibold leading-[1.08] text-[#FCF9F2] sm:text-5xl">
+              Learning Beyond <span className="italic text-[#F2DDA2]">Classrooms</span>
             </h2>
           </Reveal>
 
@@ -38,7 +44,7 @@ export function LearningLabsSection({ onOpenModal }: LearningLabsSectionProps) {
             direction="right"
             className="flex flex-col items-start justify-between gap-4 lg:col-span-5 lg:items-end"
           >
-            <p className="text-[15px] leading-relaxed text-[#3A4B40] lg:text-right">
+            <p className="text-[15px] leading-relaxed text-[#EFE8D8]/88 lg:text-right">
               Bedside clinical rotations across 10+ multi-specialty partner hospitals,
               analytical instrumentation laboratories, rehabilitation suites, and a modern
               health sciences library.
@@ -46,15 +52,15 @@ export function LearningLabsSection({ onOpenModal }: LearningLabsSectionProps) {
             <button
               type="button"
               onClick={() => onOpenModal("gallery")}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0F3524] px-6 py-3 text-xs font-semibold text-[#FCF9F2] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#174A33] whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F4E1AC] via-[#DFB963] to-[#C2953B] px-6 py-3 text-xs font-bold text-[#14251C] shadow-[0_10px_26px_rgba(16,8,3,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 whitespace-nowrap cursor-pointer"
             >
               <span>Explore All Facilities</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#EDD699]" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </Reveal>
         </div>
 
-        {/* High-Resolution Editorial Photography Grid (4 Crisp Cards on Sunlit Limestone) */}
+        {/* High-Resolution Editorial Photography Grid (4 Crisp Sunlit Ivory Cards Popping on Burnished Espresso) */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {PRACTICAL_FACILITIES.map((item, idx) => (
             <motion.button
@@ -69,7 +75,7 @@ export function LearningLabsSection({ onOpenModal }: LearningLabsSectionProps) {
                 ease: [0.16, 1, 0.3, 1],
               }}
               onClick={() => setSelectedFacility(item)}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-[#D8C7A0]/65 bg-[#FAF8F3] text-left shadow-[0_12px_32px_rgba(15,53,36,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C9A452] hover:shadow-[0_20px_44px_rgba(15,53,36,0.12)] cursor-pointer"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-[#DFC076]/55 bg-[#FFFDF8] text-left shadow-[0_18px_40px_rgba(14,7,3,0.38)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F4E1AC] hover:shadow-[0_24px_50px_rgba(14,7,3,0.5)] cursor-pointer"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E6DEC9]">
                 <img
@@ -79,25 +85,25 @@ export function LearningLabsSection({ onOpenModal }: LearningLabsSectionProps) {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F3]/90 text-[#0F3524] shadow-sm transition-transform duration-300 group-hover:bg-[#0F3524] group-hover:text-[#EDD699]">
+                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#0D3520]/90 text-[#F4E1AC] shadow-sm transition-transform duration-300 group-hover:bg-[#D2AC58] group-hover:text-[#14251C]">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <span className="text-[11px] font-semibold tracking-wider text-[#967227] uppercase">
+                  <span className="text-[11px] font-semibold tracking-wider text-[#8A5422] uppercase">
                     0{idx + 1} · {item.subtitle}
                   </span>
-                  <h3 className="mt-2 font-editorial text-xl font-semibold leading-snug text-[#0F3524]">
+                  <h3 className="mt-2 font-editorial text-xl font-bold leading-snug text-[#0D3520]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#45281A]/85">
+                  <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#463B30]">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-[#D8C7A0]/45 pt-3 text-xs font-semibold text-[#0F3524] group-hover:text-[#967227]">
+                <div className="mt-4 border-t border-[#E6DAC0] pt-3 text-xs font-semibold text-[#0E3F24] group-hover:text-[#8A5422]">
                   Inspect Facility →
                 </div>
               </div>

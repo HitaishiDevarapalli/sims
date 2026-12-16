@@ -19,7 +19,7 @@ interface UniversityIntroProps {
 const CAMPUS_SPOTLIGHTS = [
   {
     src: ABOUT_SIMS.campusImage,
-    alt: "SIMS University of Allied Health Sciences Main Campus Complex, Guntur",
+    alt: "SIMS Group of Institutions Main Campus Complex, Guntur",
   },
   {
     src: "/src/assets/images/card_clinical_hospital_care_1797070182397.jpg",

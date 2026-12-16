@@ -74,7 +74,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
     {
       label: "About Us",
       items: [
-        { label: "University Heritage", href: "#about" },
+        { label: "Institutional Heritage", href: "#about" },
         { label: "Vision & Mission", href: "#about" },
         { label: "Founder's Message", href: "#leadership" },
         { label: "Approvals & Affiliations", href: "#approvals" },
@@ -103,8 +103,8 @@ export function Navbar({ onOpenModal }: NavbarProps) {
       ],
     },
     {
-      label: "Schools",
-      href: "#schools",
+      label: "Institutions",
+      href: "#institutions",
     },
     {
       label: "Admissions",
@@ -224,22 +224,22 @@ export function Navbar({ onOpenModal }: NavbarProps) {
           >
             <img
               src={SIMS_CONTACT.emblem}
-              alt="SIMS University of Allied Health Sciences Emblem"
-              className="h-12 w-12 rounded-full object-cover ring-2 ring-[#D2AC58]/70 shadow-sm sm:h-13 sm:w-13"
+              alt="SIMS Group of Institutions Emblem"
+              className="h-13 w-auto object-contain mix-blend-multiply drop-shadow-[0_2px_4px_rgba(12,48,28,0.14)] sm:h-14"
             />
             <div className="flex flex-col leading-none">
               <span className="font-editorial text-2xl font-bold tracking-tight text-[#0F3D24]">
                 SIMS
               </span>
               <span className="mt-0.5 text-[9.5px] font-semibold tracking-[0.14em] text-[#45281A] uppercase whitespace-nowrap">
-                University of Allied Health Sciences
+                Group of Institutions
               </span>
             </div>
           </a>
 
           {/* Primary Navigation */}
           <nav
-            aria-label="Primary University Navigation"
+            aria-label="Primary Institutional Navigation"
             className="hidden lg:flex items-center gap-0.5 xl:gap-1"
           >
             {navGroups.map((group) => {

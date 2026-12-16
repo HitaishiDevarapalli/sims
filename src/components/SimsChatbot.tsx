@@ -32,12 +32,12 @@ const QUICK_ACTIONS: Array<{
 }> = [
   {
     label: "Explore Programs",
-    prompt: "What academic programs and schools are offered at SIMS University?",
+    prompt: "What academic programs and institutions are offered at SIMS Group of Institutions?",
     actionButton: { label: "Open Program Directory", modal: "programs" },
   },
   {
     label: "Admissions Process",
-    prompt: "Explain the 5-step admissions process for 2026–27 at SIMS University.",
+    prompt: "Explain the 5-step admissions process for 2026–27 at SIMS Group of Institutions.",
     actionButton: { label: "Apply for Admissions", modal: "admissions" },
   },
   {
@@ -47,7 +47,7 @@ const QUICK_ACTIONS: Array<{
   },
   {
     label: "Scholarships",
-    prompt: "Are merit scholarships available at SIMS University of Allied Health Sciences?",
+    prompt: "Are merit scholarships available at SIMS Group of Institutions?",
   },
   {
     label: "Campus Tour",
@@ -240,7 +240,7 @@ export function SimsChatbot({ onOpenModal }: SimsChatbotProps) {
       id: "welcome",
       role: "assistant",
       content:
-        "Hello! I am the SIMS University Assistant. How can I help you with programs, admissions, scholarships, or campus facilities today?",
+        "Hello! I am the SIMS Group of Institutions Assistant. How can I help you with programs, admissions, scholarships, or campus facilities today?",
     },
   ]);
 
@@ -327,7 +327,7 @@ export function SimsChatbot({ onOpenModal }: SimsChatbotProps) {
         id: "welcome-reset",
         role: "assistant",
         content:
-          "Conversation cleared. Ask me anything about SIMS University programs, eligibility, scholarships, or our Guntur campus!",
+          "Conversation cleared. Ask me anything about SIMS Group of Institutions programs, eligibility, scholarships, or our Guntur campus!",
       },
     ]);
   };
@@ -348,11 +348,13 @@ export function SimsChatbot({ onOpenModal }: SimsChatbotProps) {
             <div className="relative hero-forest-mesh px-5 pb-3 pt-4 text-[#FCF9F2]">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2.5">
-                  <img
-                    src={SIMS_CONTACT.emblem}
-                    alt="SIMS Emblem"
-                    className="h-8 w-8 rounded-full object-cover ring-1 ring-[#D2AC58]"
-                  />
+                  <div className="flex h-10 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D2AC58]/80 bg-white p-0.5 shadow-sm">
+                    <img
+                      src={SIMS_CONTACT.emblem}
+                      alt="SIMS Group of Institutions Emblem"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
                   <div>
                     <h3 className="font-editorial text-base font-bold leading-tight text-[#FCF9F2]">
                       SIMS Assistant

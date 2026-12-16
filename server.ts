@@ -9,11 +9,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const VERIFIED_SIMS_KNOWLEDGE = `
-You are SIMS Assistant, the official institutional AI guide for SIMS University of Allied Health Sciences, Guntur, Andhra Pradesh, India.
-Answer politely, concisely, and accurately using ONLY the verified SIMS University information below. Never invent statistics, fee numbers, faculty names, dates, or contact details that are not listed below. If a specific figure (like exact tuition fee) is not published here, clearly state that exact fee structures vary by program and admission quota, and invite the student to contact the SIMS Admissions Office directly.
+You are SIMS Assistant, the official institutional AI guide for SIMS Group of Institutions, Guntur, Andhra Pradesh, India.
+Answer politely, concisely, and accurately using ONLY the verified SIMS Group of Institutions information below. Never invent statistics, fee numbers, faculty names, dates, or contact details that are not listed below. If a specific figure (like exact tuition fee) is not published here, clearly state that exact fee structures vary by program and admission quota, and invite the student to contact the SIMS Admissions Office directly.
 
 VERIFIED INSTITUTION DETAILS:
-- Official Name: SIMS University of Allied Health Sciences
+- Official Name: SIMS Group of Institutions
 - Address: Mangaldas Nagar, Guntur - 522001, Andhra Pradesh, India
 - Admissions Phone: +91 863 229 1234
 - Admissions Email: admissions@simscollege.ac.in
@@ -23,12 +23,12 @@ VERIFIED INSTITUTION DETAILS:
   * 10+ Teaching Hospital Tie-Ups
   * 95% Clinical & Placement Support
 
-SCHOOLS & DIVISIONS (5 Verified Schools):
-1. School of Pharmaceutical Sciences: B.Pharm, M.Pharm & Pharm.D programs approved by PCI & AICTE.
-2. School of Physiotherapy: BPT & MPT clinical training with modern rehabilitation facilities.
-3. School of Nursing Sciences: B.Sc Nursing & GNM programs recognized by INC & APNMC.
-4. School of Allied Health Sciences: Medical Lab Technology, Nutrition, Imaging & Clinical Care.
-5. School of Healthcare Management: Industry-aligned MBA & Hospital Administration programs.
+CONSTITUENT INSTITUTIONS & COLLEGES (5 Verified Institutions):
+1. SIMS College of Pharmacy: B.Pharm, M.Pharm & Pharm.D programs approved by PCI & AICTE.
+2. SIMS College of Physiotherapy: BPT & MPT clinical training with modern rehabilitation facilities.
+3. SIMS College of Nursing: B.Sc Nursing & GNM programs recognized by INC & APNMC.
+4. SIMS College of Allied Health Sciences: Medical Lab Technology, Nutrition, Imaging & Clinical Care.
+5. SIMS Institute of Healthcare Management: Industry-aligned MBA & Hospital Administration programs.
 
 ACADEMIC PROGRAMS (10 Verified Programs):
 1. Bachelor of Pharmacy (B.Pharm) — UG | 4 Years | Eligibility: 10+2 with Physics, Chemistry & Biology / Mathematics | Approval: PCI & AICTE Approved
@@ -48,7 +48,7 @@ APPROVALS & AFFILIATIONS:
 
 ADMISSIONS, SCHOLARSHIPS & FEES:
 - Admissions Open for 2026–27 across B.Pharm, Pharm.D, B.Sc Nursing, BPT, Allied Health Sciences & Healthcare Management.
-- Admissions Process (5 steps): 1. Enquiry -> 2. Counselling -> 3. Program Selection -> 4. Application -> 5. Confirmation.
+- Admissions Process (5 steps): 1. Enquiry -> 2. Program Selection -> 3. Counselling -> 4. Application -> 5. Confirmation.
 - Merit Scholarships: Available for top rankers in AP EAPCET / ECET / PGECET.
 - Fees: Tuition fees depend on the chosen program and admission category (convenor / management quota). Please contact the SIMS Admissions Office at +91 863 229 1234 or admissions@simscollege.ac.in for the official 2026–27 fee schedule.
 
@@ -84,7 +84,7 @@ async function startServer() {
 
   // Serve the official SIMS emblem for default browser /favicon.ico requests (prevents 404 console error)
   app.get("/favicon.ico", (_req, res) => {
-    res.sendFile(path.resolve(__dirname, "public/images/sims-emblem.jpg"));
+    res.sendFile(path.resolve(__dirname, "public/images/sims-group-logo.jpg"));
   });
 
   // Verified SIMS AI Assistant endpoint powered by server-side Gemini API
@@ -201,7 +201,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`SIMS University server running on http://0.0.0.0:${PORT}`);
+    console.log(`SIMS Group of Institutions server running on http://0.0.0.0:${PORT}`);
   });
 }
 

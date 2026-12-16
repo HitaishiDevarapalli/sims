@@ -1,40 +1,47 @@
 import React, { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Calendar,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  GraduationCap,
-  HelpCircle,
-  Users,
+  Mail,
+  MapPin,
+  Minus,
+  Phone,
+  Plus,
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   FAQS,
   NEWS_EVENTS,
+  SIMS_CONTACT,
   TESTIMONIALS,
   type NewsItem,
 } from "../data/simsData";
 import { Reveal } from "./Reveal";
+import type { ModalKind } from "./Navbar";
 
-export function TestimonialsNewsFaq() {
+interface TestimonialsNewsFaqProps {
+  onOpenModal: (kind: ModalKind, context?: string) => void;
+}
+
+export function TestimonialsNewsFaq({ onOpenModal }: TestimonialsNewsFaqProps) {
   const [testimonialIdx, setTestimonialIdx] = useState(0);
-  const [openFaqIds, setOpenFaqIds] = useState<number[]>([]);
+  const [openFaqIds, setOpenFaqIds] = useState<number[]>([FAQS[0]?.id ?? 1]);
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
   const [showAllNews, setShowAllNews] = useState(false);
 
-  // Subtle auto-rotation for testimonials while allowing manual controls
+  // Subtle auto-rotation for alumni voices while allowing manual navigation
   useEffect(() => {
     const timer = window.setInterval(() => {
       setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 6000);
+    }, 6500);
     return () => window.clearInterval(timer);
   }, []);
 
   const currentTestimonial = TESTIMONIALS[testimonialIdx];
-  const visibleNews = showAllNews ? NEWS_EVENTS : NEWS_EVENTS.slice(0, 3);
+  const leadNews = NEWS_EVENTS[0];
+  const secondaryNews = showAllNews ? NEWS_EVENTS.slice(1) : NEWS_EVENTS.slice(1, 3);
   const allFaqsOpen = openFaqIds.length === FAQS.length;
 
   const toggleFaq = (id: number) => {
@@ -52,353 +59,455 @@ export function TestimonialsNewsFaq() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#FAF5E9] pt-16 pb-22 lg:pt-22 lg:pb-28">
-      {/* Subtle Sunlit Campus Architectural Backdrop Peeking Softly on Upper Right */}
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF5EA] via-[#FBF7EE] to-[#F3EBD8] pt-18 pb-20 lg:pt-24 lg:pb-26">
+      {/* Subtle Architectural Radial Warmth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 hidden h-[420px] w-1/2 opacity-22 lg:block"
-      >
-        <img
-          src="/src/assets/images/hero_sims_campus_aerial_1797070182033.jpg"
-          alt=""
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF5E9] via-[#FAF5E9]/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF5E9] via-transparent to-[#FAF5E9]/40" />
-      </div>
-
-      {/* Subtle Sweeping Lower Emerald & Gold Atmospheric Ribbon Behind Bottom of Cards */}
-      <svg
+        className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-[#0F3D24]/[0.05] blur-3xl"
+      />
+      <div
         aria-hidden="true"
-        viewBox="0 0 1440 220"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute bottom-0 left-0 h-36 w-full sm:h-44"
-      >
-        <defs>
-          <linearGradient id="studentCornerGoldWave" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#D2AC58" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#F3DF9F" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#B9913B" stopOpacity="0.85" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0,120 C260,55 560,180 940,125 C1180,90 1330,115 1440,85 L1440,220 L0,220 Z"
-          fill="#0B2E1B"
-        />
-        <path
-          d="M0,120 C260,55 560,180 940,125 C1180,90 1330,115 1440,85"
-          fill="none"
-          stroke="url(#studentCornerGoldWave)"
-          strokeWidth="3.5"
-        />
-      </svg>
+        className="pointer-events-none absolute -right-32 bottom-24 h-96 w-96 rounded-full bg-[#C89B44]/[0.09] blur-3xl"
+      />
 
       <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        {/* Centered Editorial Student Corner Header */}
-        <Reveal direction="up" className="text-center">
-          <div className="flex items-center justify-center gap-3.5">
-            <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#C8A14B]" />
-            <span className="text-[11px] font-bold tracking-[0.24em] text-[#5B3520] uppercase">
-              Explore More
-            </span>
-            <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#C8A14B]" />
-          </div>
+        {/* Luxury Editorial Masthead */}
+        <Reveal direction="up">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#D8C59B]/80 pb-8 lg:flex-row lg:items-end">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-[1px] w-10 bg-[#B88B36]" />
+                <span className="text-[11px] font-semibold tracking-[0.24em] text-[#7D4E23]">
+                  Campus Chronicles · Voices &amp; Guidance
+                </span>
+              </div>
+              <h2 className="mt-2.5 font-editorial text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.35rem]">
+                <span className="text-[#0B331E]">Student </span>
+                <span className="italic text-[#875320]">Corner</span>
+              </h2>
+            </div>
 
-          <h2 className="mt-2 font-editorial text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.4rem]">
-            <span className="text-[#0E3B23]">Student </span>
-            <span className="text-[#6E3E1D]">Corner</span>
-          </h2>
-
-          <p className="mx-auto mt-2.5 max-w-xl text-sm text-[#35261A]/90 sm:text-[15px]">
-            Hear from our students, stay updated with the latest, and find answers to your
-            queries.
-          </p>
-
-          {/* Ornamental Graduation Cap Divider */}
-          <div className="mt-4 flex items-center justify-center gap-3">
-            <span className="h-[1px] w-20 bg-gradient-to-r from-transparent via-[#C8A14B] to-[#6E3E1D]/70" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#6E3E1D]" />
-            <GraduationCap className="h-6 w-6 text-[#5B3520]" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#6E3E1D]" />
-            <span className="h-[1px] w-20 bg-gradient-to-l from-transparent via-[#C8A14B] to-[#6E3E1D]/70" />
+            <p className="max-w-md text-sm leading-relaxed text-[#46382B] lg:text-right">
+              Reflections from SIMS graduates, verified campus dispatches, and concise
+              admissions guidance for prospective students and families.
+            </p>
           </div>
         </Reveal>
 
-        {/* Three Sculpted Student Corner Cards */}
+        {/* Row 1: Asymmetric Editorial Showcase — Engraved Emerald Alumni Salon (5 cols) + Porcelain Newsroom (7 cols) */}
         <div className="mt-10 grid items-stretch gap-7 lg:grid-cols-12">
-          {/* Card 1: Deep Forest Green Gold-Framed Student Testimonials */}
-          <Reveal direction="left" className="flex lg:col-span-4">
+          {/* Left 5 cols: Bespoke Botanical Emerald Alumni Salon */}
+          <Reveal direction="left" className="flex lg:col-span-5">
             <div
               id="testimonials"
-              className="relative flex w-full flex-col justify-between overflow-hidden rounded-[26px] border-2 border-[#E6C87E]/85 bg-gradient-to-b from-[#0E3C23] via-[#0B2F1B] to-[#082213] p-6 text-[#FCF9F2] shadow-[0_24px_54px_rgba(7,28,16,0.34)]"
+              className="relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border border-[#D8BA74]/55 bg-gradient-to-b from-[#0A2E1B] via-[#092717] to-[#061D11] p-7 text-[#FCF9F2] shadow-[0_24px_60px_rgba(7,26,15,0.28)] sm:p-9"
             >
-              {/* Subtle Luminous Top Edge Sheen */}
-              <span
+              {/* Delicate Engraved Inner Hairline Frame */}
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FFF2C9] to-transparent"
+                className="pointer-events-none absolute inset-3.5 rounded-[18px] border border-[#E6C87E]/18"
               />
 
-              <div>
-                {/* Header Row */}
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#EDD699]/80 bg-[#0A2717]/80 text-[#F4E1AC] shadow-[0_0_16px_rgba(237,214,153,0.22)]">
-                      <Users className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <h3 className="font-editorial text-2xl font-semibold leading-tight text-[#FCF9F2]">
-                        Student Testimonials
-                      </h3>
-                      <p className="text-[11.5px] text-[#E8D29B]/85">
-                        Real stories. Lasting impact.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label="Previous testimonial"
-                      onClick={() =>
-                        setTestimonialIdx(
-                          (prev) =>
-                            (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-                        )
-                      }
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E6C87E]/55 bg-[#072013]/65 text-[#F4E1AC] transition-colors hover:bg-[#E6C87E] hover:text-[#14251C] cursor-pointer"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next testimonial"
-                      onClick={() =>
-                        setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)
-                      }
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E6C87E]/55 bg-[#072013]/65 text-[#F4E1AC] transition-colors hover:bg-[#E6C87E] hover:text-[#14251C] cursor-pointer"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Inner Gold-Outlined Quote & Portrait Stage */}
-                <div className="mt-5 rounded-2xl border border-[#E6C87E]/35 bg-gradient-to-b from-[#13462A]/55 via-[#0E3620]/45 to-[#092415]/60 p-5">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={currentTestimonial.id}
-                      initial={{ opacity: 0, x: 14 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -14 }}
-                      transition={{ duration: 0.28 }}
-                    >
-                      <div className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="font-editorial text-5xl leading-[0.8] text-[#F0DC9E]"
-                        >
-                          “
-                        </span>
-                        <p className="font-editorial text-lg italic leading-snug text-[#FCF9F2] sm:text-[1.22rem]">
-                          {currentTestimonial.quote}”
-                        </p>
-                      </div>
-
-                      <div className="mt-6 flex items-center gap-4">
-                        <div className="relative h-24 w-24 shrink-0 rounded-full border-[3px] border-[#F0DC9E] p-0.5 shadow-[0_0_24px_rgba(240,220,158,0.32)] sm:h-28 sm:w-28">
-                          <img
-                            src={currentTestimonial.image}
-                            alt={currentTestimonial.name}
-                            referrerPolicy="no-referrer"
-                            className="h-full w-full rounded-full object-cover"
-                          />
-                        </div>
-                        <div>
-                          <h4 className="font-editorial text-2xl font-semibold leading-tight text-[#FCF9F2]">
-                            {currentTestimonial.name}
-                          </h4>
-                          <p className="mt-1 text-xs font-medium text-[#EDD699]">
-                            {currentTestimonial.credential}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </div>
-
-              {/* Pagination Dots */}
-              <div className="mt-5 flex items-center justify-center gap-2">
-                {TESTIMONIALS.map((t, idx) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    aria-label={`View testimonial by ${t.name}`}
-                    onClick={() => setTestimonialIdx(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === testimonialIdx
-                        ? "w-6 bg-[#E6C87E]"
-                        : "w-2 bg-[#FCF9F2]/40 hover:bg-[#E6C87E]/75"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Card 2: Warm Cream Ivory Card with Sculpted Espresso-Brown Ribbon Header for Latest News */}
-          <Reveal direction="up" delay={0.08} className="flex lg:col-span-4">
-            <div
-              id="news"
-              className="relative flex w-full flex-col overflow-hidden rounded-[26px] border-2 border-[#E6C87E]/85 bg-gradient-to-b from-[#FDF8EC] via-[#FBF4E3] to-[#F3E8D0] shadow-[0_24px_54px_rgba(69,40,26,0.2)]"
-            >
-              {/* Top Header Row: Sculpted Dark Espresso Ribbon Tab + View All Link */}
-              <div className="flex items-center justify-between gap-2 pr-5">
-                <div className="flex items-center gap-3 rounded-br-[28px] bg-gradient-to-r from-[#3B2010] via-[#542E16] to-[#6E3D1E] px-5 py-4 text-[#FCF9F2] shadow-[0_8px_22px_rgba(45,24,12,0.28)]">
-                  <Calendar className="h-5 w-5 shrink-0 text-[#F4E1AC]" />
-                  <h3 className="font-editorial text-xl font-semibold whitespace-nowrap sm:text-2xl">
-                    Latest News &amp; Events
+              {/* Top Editorial Header + Minimalist Controls */}
+              <div className="relative z-10 flex items-center justify-between gap-4 border-b border-[#E6C87E]/20 pb-5">
+                <div>
+                  <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#E6C87E]">
+                    Alumni Voices
+                  </span>
+                  <h3 className="mt-1 font-editorial text-2xl font-semibold text-[#FCF9F2]">
+                    Student Testimonials
                   </h3>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setShowAllNews(!showAllNews)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0F3D24] transition-colors hover:text-[#6E3E1D] whitespace-nowrap cursor-pointer"
-                >
-                  <span>{showAllNews ? "Show Less" : "View All"}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  <span className="mr-1 font-editorial text-sm font-semibold tabular-nums text-[#E6C87E]/90">
+                    0{testimonialIdx + 1} / 0{TESTIMONIALS.length}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Previous testimonial"
+                    onClick={() =>
+                      setTestimonialIdx(
+                        (prev) =>
+                          (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                      )
+                    }
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6C87E]/40 bg-[#082214]/70 text-[#F4E1AC] transition-colors duration-200 hover:border-[#F4E1AC] hover:bg-[#E6C87E] hover:text-[#0B2A19] cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next testimonial"
+                    onClick={() =>
+                      setTestimonialIdx((prev) => (prev + 1) % TESTIMONIALS.length)
+                    }
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E6C87E]/40 bg-[#082214]/70 text-[#F4E1AC] transition-colors duration-200 hover:border-[#F4E1AC] hover:bg-[#E6C87E] hover:text-[#0B2A19] cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
-              {/* News Items List */}
-              <div className="flex-1 divide-y divide-[#D6BE88]/45 px-5 py-4">
-                {visibleNews.map((item) => (
-                  <article
-                    key={item.id}
-                    className="group flex items-center gap-4 py-3.5 first:pt-1 last:pb-1"
+              {/* Center Pull Quote Stage */}
+              <div className="relative z-10 my-auto py-8">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentTestimonial.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <div className="h-20 w-26 shrink-0 overflow-hidden rounded-xl border border-[#D8C18B]/70 bg-[#ECE4D2] shadow-xs sm:h-22 sm:w-28">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        referrerPolicy="no-referrer"
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                    <span
+                      aria-hidden="true"
+                      className="block font-editorial text-6xl leading-[0.6] text-[#DFC076]/75"
+                    >
+                      “
+                    </span>
+                    <blockquote className="mt-4 font-editorial text-[1.42rem] italic leading-[1.45] text-[#FCF9F2] sm:text-[1.6rem]">
+                      {currentTestimonial.quote}”
+                    </blockquote>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Bottom Attribution Medallion + Hairline Progress Selector */}
+              <div className="relative z-10 border-t border-[#E6C87E]/20 pt-5">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`author-${currentTestimonial.id}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.22 }}
+                    className="flex items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-[#F0DC9E]/80 p-0.5 shadow-[0_8px_22px_rgba(0,0,0,0.35)]">
+                        <img
+                          src={currentTestimonial.image}
+                          alt={currentTestimonial.name}
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full rounded-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <h4 className="font-editorial text-xl font-semibold text-[#FCF9F2]">
+                          {currentTestimonial.name}
+                        </h4>
+                        <p className="mt-0.5 text-xs font-medium text-[#E6C87E]">
+                          {currentTestimonial.credential}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#7A4B26]">
-                        <Calendar className="h-3.5 w-3.5 shrink-0 text-[#B98B38]" />
-                        <time dateTime={item.date} className="tabular-nums">
-                          {item.displayDate}
-                        </time>
-                      </div>
-                      <h4 className="mt-1 line-clamp-2 font-editorial text-[15.5px] font-bold leading-snug text-[#0F3524]">
-                        {item.title}
-                      </h4>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedNews(item)}
-                        className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#0F3D24] transition-colors hover:text-[#6E3E1D] cursor-pointer"
-                      >
-                        <span>Read More</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
+                    <div className="flex items-center gap-1.5">
+                      {TESTIMONIALS.map((t, idx) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          aria-label={`View testimonial by ${t.name}`}
+                          onClick={() => setTestimonialIdx(idx)}
+                          className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
+                            idx === testimonialIdx
+                              ? "w-7 bg-[#E6C87E]"
+                              : "w-2 bg-[#FCF9F2]/30 hover:bg-[#E6C87E]/70"
+                          }`}
+                        />
+                      ))}
                     </div>
-                  </article>
-                ))}
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </Reveal>
 
-          {/* Card 3: Deep Forest Green Gold-Framed FAQs with Warm Ivory Pill Accordions */}
-          <Reveal direction="right" delay={0.14} className="flex lg:col-span-4">
+          {/* Right 7 cols: Museum-Grade Porcelain Campus Chronicle (Lead Story + Hairline Dispatches) */}
+          <Reveal direction="right" delay={0.08} className="flex lg:col-span-7">
             <div
-              id="faqs"
-              className="relative flex w-full flex-col justify-between overflow-hidden rounded-[26px] border-2 border-[#E6C87E]/85 bg-gradient-to-b from-[#0E3C23] via-[#0B2F1B] to-[#082213] p-6 text-[#FCF9F2] shadow-[0_24px_54px_rgba(7,28,16,0.34)]"
+              id="news"
+              className="flex w-full flex-col justify-between rounded-3xl border border-[#DFCFA9] bg-[#FFFDF9] p-7 shadow-[0_18px_48px_rgba(32,24,14,0.08)] sm:p-9"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FFF2C9] to-transparent"
-              />
-
               <div>
-                {/* Header Row with Luminous Gold Question Medallion */}
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F7E6B3] via-[#D8B056] to-[#9E7328] text-[#1A1008] shadow-[0_6px_18px_rgba(216,176,86,0.4)]">
-                    <HelpCircle className="h-6 w-6 stroke-[2.2]" />
-                  </span>
+                {/* Newsroom Header */}
+                <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E7DAC0] pb-5">
                   <div>
-                    <h3 className="font-editorial text-2xl font-semibold leading-tight text-[#FCF9F2]">
-                      FAQs
+                    <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#8A5422]">
+                      Campus Chronicle
+                    </span>
+                    <h3 className="mt-1 font-editorial text-2xl font-semibold text-[#0B331E] sm:text-[1.75rem]">
+                      Latest News &amp; Events
                     </h3>
-                    <p className="text-[11.5px] text-[#E8D29B]/85">
-                      Quick answers to common queries.
-                    </p>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowAllNews(!showAllNews)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0E3F24] transition-colors hover:text-[#8A5422] whitespace-nowrap cursor-pointer"
+                  >
+                    <span>{showAllNews ? "Show Featured" : "View All Dispatches"}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
 
-                {/* Warm Ivory Pill Accordion Rows */}
-                <div className="mt-5 space-y-2.5">
-                  {FAQS.map((faq) => {
-                    const isOpen = openFaqIds.includes(faq.id);
-                    return (
-                      <div
-                        key={faq.id}
-                        className="overflow-hidden rounded-2xl bg-[#FAF2E0] text-[#18291E] shadow-xs transition-all"
-                      >
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          onClick={() => toggleFaq(faq.id)}
-                          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[13px] font-semibold leading-snug text-[#14251C] transition-colors hover:bg-[#F3E7CD] cursor-pointer"
-                        >
-                          <span>{faq.question}</span>
-                          <ChevronDown
-                            className={`h-4 w-4 shrink-0 text-[#0F3D24] transition-transform duration-200 ${
-                              isOpen ? "rotate-180" : "-rotate-90"
-                            }`}
-                          />
-                        </button>
-
-                        <AnimatePresence initial={false}>
-                          {isOpen && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: "auto" }}
-                              exit={{ opacity: 0, height: 0 }}
-                              transition={{ duration: 0.22 }}
-                              className="overflow-hidden"
-                            >
-                              <p className="border-t border-[#DFC99B]/55 px-4 pb-3.5 pt-2.5 text-xs leading-relaxed text-[#3E2719]">
-                                {faq.answer}
-                              </p>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Bottom Centered Gold-Outlined Pill CTA */}
-              <div className="mt-5 flex justify-center">
-                <button
-                  type="button"
-                  onClick={handleToggleAllFaqs}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E6C87E]/85 bg-[#082415]/75 px-6 py-2.5 text-xs font-semibold text-[#F4E1AC] transition-all hover:bg-[#E6C87E] hover:text-[#14251C] cursor-pointer"
+                {/* Tier 1: Lead Featured Story */}
+                <article
+                  onClick={() => setSelectedNews(leadNews)}
+                  className="group mt-6 grid cursor-pointer gap-5 rounded-2xl border border-[#ECE0C6] bg-[#FAF5E9]/75 p-4 transition-colors duration-200 hover:border-[#CFA855] sm:grid-cols-12 sm:items-center sm:p-5"
                 >
-                  <span>{allFaqsOpen ? "Collapse FAQs" : "View All FAQs"}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </button>
+                  <div className="overflow-hidden rounded-xl bg-[#ECE4D2] sm:col-span-5">
+                    <div className="aspect-[16/10] w-full overflow-hidden">
+                      <img
+                        src={leadNews.image}
+                        alt={leadNews.title}
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-7">
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#8A5422]">
+                      <span>{leadNews.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <time dateTime={leadNews.date} className="tabular-nums">
+                        {leadNews.displayDate}
+                      </time>
+                    </div>
+                    <h4 className="mt-1.5 font-editorial text-xl font-bold leading-snug text-[#0B331E] transition-colors group-hover:text-[#7E4A1E] sm:text-2xl">
+                      {leadNews.title}
+                    </h4>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#463B30] sm:text-[13px]">
+                      {leadNews.excerpt}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0E3F24] transition-colors group-hover:text-[#8A5422]">
+                      <span>Read Full Story</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </article>
+
+                {/* Tier 2: Hairline Secondary Dispatches */}
+                <div className="mt-4 divide-y divide-[#E9DEC7]">
+                  {secondaryNews.map((item) => (
+                    <article
+                      key={item.id}
+                      onClick={() => setSelectedNews(item)}
+                      className="group flex cursor-pointer items-center gap-4 py-4 last:pb-1"
+                    >
+                      <div className="h-18 w-24 shrink-0 overflow-hidden rounded-xl border border-[#E5D7B8] bg-[#ECE4D2]">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 text-[11.5px] font-medium text-[#8A5422]">
+                          <span>{item.category}</span>
+                          <span aria-hidden="true">·</span>
+                          <time dateTime={item.date} className="tabular-nums">
+                            {item.displayDate}
+                          </time>
+                        </div>
+                        <h4 className="mt-1 line-clamp-1 font-editorial text-lg font-bold text-[#0D3520] transition-colors group-hover:text-[#7E4A1E]">
+                          {item.title}
+                        </h4>
+                        <p className="mt-0.5 line-clamp-1 text-xs text-[#51463A]">
+                          {item.excerpt}
+                        </p>
+                      </div>
+
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#B49763] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#0E3F24]" />
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </Reveal>
         </div>
+
+        {/* Row 2: Full-Width Bespoke Espresso & Porcelain Concierge FAQs Ledger */}
+        <Reveal direction="up" delay={0.12} className="mt-8">
+          <div
+            id="faqs"
+            className="grid overflow-hidden rounded-3xl border border-[#DFCFA9] bg-[#FFFDF9] shadow-[0_20px_50px_rgba(24,18,12,0.09)] lg:grid-cols-12"
+          >
+            {/* Left 4 cols: Richly Populated Deep Forest Emerald Admissions Concierge Desk */}
+            <div className="relative flex flex-col justify-between overflow-hidden hero-forest-mesh p-7 text-[#FCF9F2] sm:p-9 lg:col-span-4">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-3.5 rounded-[18px] border border-[#E6C87E]/20"
+              />
+
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#E8D29B]">
+                    Admissions Concierge
+                  </span>
+                  <div className="flex h-9 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#E6C87E]/65 bg-white p-0.5 shadow-xs">
+                    <img
+                      src={SIMS_CONTACT.emblem}
+                      alt="SIMS Crest"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                </div>
+
+                <h3 className="mt-2 font-editorial text-3xl font-semibold leading-tight text-[#FCF9F2]">
+                  Frequently Asked{" "}
+                  <span className="italic text-[#F2DDA2]">Questions</span>
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#F2E9D8]/86">
+                  Verified answers regarding admissions, statutory approvals, merit
+                  scholarships, hostels, and clinical training across SIMS Group of
+                  Institutions.
+                </p>
+
+                {/* Framed Real SIMS Entrance Card */}
+                <div className="mt-5 overflow-hidden rounded-2xl border border-[#DFC076]/45 bg-[#072012]">
+                  <div className="relative h-32 w-full overflow-hidden">
+                    <img
+                      src="/assets/aistudio/image_29bffac9.png"
+                      alt="SIMS Group of Institutions Main Entrance, Guntur"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#072012]/90 via-transparent to-transparent" />
+                    <span className="absolute bottom-2.5 left-3.5 text-[11px] font-semibold text-[#F4E1AC]">
+                      SIMS Admissions Desk · Guntur
+                    </span>
+                  </div>
+                </div>
+
+                {/* Direct Verified Admissions Contact Strip */}
+                <div className="mt-5 space-y-2.5 border-y border-[#E6C87E]/22 py-4 text-xs text-[#EFE8D8]/92">
+                  <a
+                    href={`tel:${SIMS_CONTACT.phone.replace(/\s+/g, "")}`}
+                    className="flex items-center gap-2.5 transition-colors hover:text-[#F4E1AC]"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-[#E6C87E]" />
+                    <span className="font-semibold tabular-nums">
+                      {SIMS_CONTACT.phone}
+                    </span>
+                  </a>
+                  <a
+                    href={`mailto:${SIMS_CONTACT.email}`}
+                    className="flex items-center gap-2.5 transition-colors hover:text-[#F4E1AC]"
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-[#E6C87E]" />
+                    <span>{SIMS_CONTACT.email}</span>
+                  </a>
+                  <div className="flex items-start gap-2.5 text-[#EFE8D8]/80">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E6C87E]" />
+                    <span>{SIMS_CONTACT.address}</span>
+                  </div>
+                </div>
+
+                {/* Verified Quick-Facts Ledger */}
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  <div className="rounded-xl border border-[#E6C87E]/25 bg-[#072214]/65 px-3 py-2.5">
+                    <span className="block font-editorial text-xl font-bold tabular-nums text-[#F4E1AC]">
+                      25+ Yrs
+                    </span>
+                    <span className="text-[10.5px] text-[#EFE8D8]/80">
+                      Academic Legacy
+                    </span>
+                  </div>
+                  <div className="rounded-xl border border-[#E6C87E]/25 bg-[#072214]/65 px-3 py-2.5">
+                    <span className="block font-editorial text-xl font-bold tabular-nums text-[#F4E1AC]">
+                      95%
+                    </span>
+                    <span className="text-[10.5px] text-[#EFE8D8]/80">
+                      Placement Support
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative z-10 mt-6 flex flex-wrap items-center gap-2.5 border-t border-[#E6C87E]/22 pt-5">
+                <button
+                  type="button"
+                  onClick={() => onOpenModal("admissions")}
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F4E1AC] via-[#DFB963] to-[#C2953B] px-5 py-2.5 text-xs font-bold text-[#14251C] shadow-md transition-all hover:-translate-y-0.5 hover:brightness-105 whitespace-nowrap cursor-pointer"
+                >
+                  <span>Speak with Admissions</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleToggleAllFaqs}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E6C87E]/60 bg-[#072214]/60 px-4 py-2.5 text-xs font-semibold text-[#F4E1AC] transition-colors duration-200 hover:bg-[#E6C87E] hover:text-[#14251C] whitespace-nowrap cursor-pointer"
+                >
+                  <span>{allFaqsOpen ? "Collapse All" : "Expand All"}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right 8 cols: Numbered Hairline Editorial Accordion Rows */}
+            <div className="divide-y divide-[#E9DEC7] px-6 py-3 sm:px-9 sm:py-4 lg:col-span-8">
+              {FAQS.map((faq, idx) => {
+                const isOpen = openFaqIds.includes(faq.id);
+                return (
+                  <div key={faq.id} className="py-1">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleFaq(faq.id)}
+                      className="group flex w-full items-center justify-between gap-5 py-4 text-left cursor-pointer focus-visible:outline-none"
+                    >
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#9B6B2E]">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-editorial text-lg font-bold leading-snug text-[#0D3520] transition-colors group-hover:text-[#7E4A1E] sm:text-[1.2rem]">
+                          {faq.question}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
+                          isOpen
+                            ? "border-[#0E3F24] bg-[#0E3F24] text-[#F4E1AC]"
+                            : "border-[#D8C59B] bg-[#FAF5E9] text-[#0E3F24] group-hover:border-[#0E3F24]"
+                        }`}
+                      >
+                        {isOpen ? (
+                          <Minus className="h-3.5 w-3.5" />
+                        ) : (
+                          <Plus className="h-3.5 w-3.5" />
+                        )}
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <p className="max-w-2xl pb-5 pl-9 text-sm leading-relaxed text-[#463B30]">
+                            {faq.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
       </div>
 
       {/* Verified News Article Reader Modal */}
@@ -409,14 +518,14 @@ export function TestimonialsNewsFaq() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedNews(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#082415]/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#082415]/78 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#D2AC58]/50 bg-[#FCF9F2] shadow-2xl"
+              className="w-full max-w-xl overflow-hidden rounded-3xl border border-[#DFC076]/55 bg-[#FFFDF9] shadow-2xl"
             >
               <div className="relative h-60 w-full bg-[#ECE4D2]">
                 <img
@@ -429,32 +538,34 @@ export function TestimonialsNewsFaq() {
                   type="button"
                   aria-label="Close news article"
                   onClick={() => setSelectedNews(null)}
-                  className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#082415]/80 text-[#FCF9F2] hover:bg-[#082415] cursor-pointer"
+                  className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#082415]/85 text-[#FCF9F2] transition-colors hover:bg-[#082415] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="p-6">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#967227]">
+              <div className="p-6 sm:p-7">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#8A5422]">
                   <span>{selectedNews.category}</span>
                   <span aria-hidden="true">·</span>
-                  <time dateTime={selectedNews.date}>{selectedNews.displayDate}</time>
+                  <time dateTime={selectedNews.date} className="tabular-nums">
+                    {selectedNews.displayDate}
+                  </time>
                 </div>
-                <h3 className="mt-2 font-editorial text-2xl font-bold text-[#0F3D24]">
+                <h3 className="mt-2 font-editorial text-2xl font-bold leading-snug text-[#0B331E]">
                   {selectedNews.title}
                 </h3>
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#2A3D31]">
+                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#38322B]">
                   {selectedNews.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                 </div>
-                <div className="mt-6 flex justify-end">
+                <div className="mt-6 flex justify-end border-t border-[#E9DEC7] pt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedNews(null)}
-                    className="rounded-full bg-[#0F3D24] px-5 py-2 text-xs font-semibold text-[#FCF9F2] hover:bg-[#165231] cursor-pointer"
+                    className="rounded-full bg-[#0B331E] px-5.5 py-2 text-xs font-semibold text-[#FCF9F2] transition-colors hover:bg-[#134D2E] cursor-pointer"
                   >
-                    Close Article
+                    Close Dispatch
                   </button>
                 </div>
               </div>

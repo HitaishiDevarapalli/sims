@@ -18,11 +18,11 @@ export function AffiliationsCarousel() {
   return (
     <div id="approvals" className="mt-14 pt-2">
       <Reveal direction="up">
-        <div className="relative overflow-hidden rounded-3xl border border-[#D2AC58]/40 bg-[#0D2E1C] px-6 py-12 text-[#FCF9F2] shadow-[0_24px_60px_rgba(8,36,21,0.2)] sm:px-10 sm:py-16 lg:px-14 lg:py-18">
-          {/* Ultra-subtle radial depth so the deep forest green feels rich, never flat */}
+        <div className="relative overflow-hidden rounded-3xl border border-[#DFC076]/50 espresso-panel-mesh px-6 py-12 text-[#FCF9F2] shadow-[0_24px_60px_rgba(24,13,7,0.28)] sm:px-10 sm:py-16 lg:px-14 lg:py-18">
+          {/* Ultra-subtle radial depth so the deep burnished espresso feels luminous */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_50%,rgba(22,82,49,0.45)_0%,transparent_55%),radial-gradient(circle_at_85%_20%,rgba(210,172,88,0.08)_0%,transparent_45%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_50%,rgba(22,82,49,0.28)_0%,transparent_55%),radial-gradient(circle_at_85%_20%,rgba(232,202,128,0.14)_0%,transparent_48%)]"
           />
 
           <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -40,12 +40,12 @@ export function AffiliationsCarousel() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-4 rounded-full bg-[#D2AC58]/14 blur-2xl"
                 />
-                <div className="relative h-44 w-44 overflow-hidden rounded-full border-[3px] border-[#E8D29B]/85 bg-[#FCF9F2] p-1.5 shadow-[0_20px_50px_rgba(5,20,11,0.5)] sm:h-52 sm:w-52">
+                <div className="relative flex h-56 w-48 items-center justify-center overflow-hidden rounded-3xl border-2 border-[#E8D29B]/85 bg-white p-3.5 shadow-[0_20px_50px_rgba(5,20,11,0.5)] sm:h-64 sm:w-52">
                   <img
                     src={SIMS_CONTACT.emblem}
-                    alt="SIMS University of Allied Health Sciences Official Emblem"
+                    alt="SIMS Group of Institutions Official Emblem"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full rounded-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               </motion.div>
@@ -54,7 +54,7 @@ export function AffiliationsCarousel() {
                 SIMS
               </h3>
               <p className="mt-2 max-w-[260px] text-sm font-medium tracking-[0.06em] text-[#E8D29B] sm:text-[15px]">
-                University of Allied Health Sciences
+                Group of Institutions
               </p>
               <div className="mt-4 h-[1px] w-16 bg-gradient-to-r from-transparent via-[#D2AC58]/70 to-transparent" />
               <p className="mt-3 text-xs tracking-[0.14em] text-[#EFE8D8]/70 uppercase">

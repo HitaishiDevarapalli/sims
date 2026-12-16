@@ -194,7 +194,7 @@ export function UniversityModals({
             <div className="flex items-center justify-between border-b border-[#D2AC58]/30 bg-[#0F3D24] px-6 py-4 text-[#FCF9F2]">
               <div>
                 <p className="text-[11px] font-semibold tracking-[0.2em] text-[#E8D29B] uppercase">
-                  SIMS University of Allied Health Sciences
+                  SIMS Group of Institutions
                 </p>
                 <h3 className="mt-0.5 font-editorial text-xl font-bold sm:text-2xl">
                   {activeModal === "admissions" && "Admissions Open 2026–27"}
@@ -588,8 +588,7 @@ export function UniversityModals({
                 <div className="space-y-5">
                   <p className="text-sm leading-relaxed text-[#2A3D31]">
                     We welcome passionate educators, researchers, clinical instructors, and
-                    academic leaders to join SIMS University of Allied Health Sciences,
-                    Guntur.
+                    academic leaders to join SIMS Group of Institutions, Guntur.
                   </p>
                   <div className="space-y-4">
                     {CAREER_OPENINGS.map((job) => (
@@ -683,10 +682,10 @@ export function UniversityModals({
                       className="w-full rounded-xl border-2 border-[#D2AC58]/60 object-cover shadow-md"
                     />
                     <p className="mt-3 text-sm font-bold text-[#0F3D24]">
-                      Founder &amp; Chancellor
+                      Founder
                     </p>
                     <p className="text-xs text-[#45281A]">
-                      SIMS University of Allied Health Sciences
+                      SIMS Group of Institutions
                     </p>
                   </div>
                   <div className="space-y-4 text-[15px] leading-relaxed text-[#2A3D31] sm:col-span-8">

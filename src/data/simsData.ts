@@ -63,16 +63,16 @@ export interface CareerOpening {
 }
 
 export const SIMS_CONTACT = {
-  institutionName: "SIMS University of Allied Health Sciences",
+  institutionName: "SIMS Group of Institutions",
   shortName: "SIMS",
-  subtitle: "University of Allied Health Sciences",
+  subtitle: "Group of Institutions",
   phone: "+91 863 229 1234",
   email: "admissions@simscollege.ac.in",
   address: "Mangaldas Nagar, Guntur - 522001, Andhra Pradesh, India",
   cityState: "Guntur, Andhra Pradesh, India",
   mapEmbedUrl:
     "https://www.google.com/maps?q=SIMS+College+Guntur+Andhra+Pradesh&output=embed",
-  emblem: "/images/sims-emblem.jpg",
+  emblem: "/images/sims-group-logo.jpg",
   social: {
     facebook: "https://www.facebook.com/",
     linkedin: "https://www.linkedin.com/",
@@ -108,7 +108,7 @@ export const HERO_SLIDES = [
     headlineLead: "Where Tradition Meets",
     headlineAccent: "Clinical Science",
     subtitle:
-      "Nurturing compassionate clinicians and healthcare leaders across five nationally approved academic schools.",
+      "Nurturing compassionate clinicians and healthcare leaders across five nationally approved constituent institutions.",
   },
   {
     id: 3,
@@ -134,16 +134,16 @@ export const ABOUT_SIMS = {
   eyebrow: "About SIMS",
   heading: "A Legacy of Excellence in Healthcare Education",
   summary:
-    "SIMS University of Allied Health Sciences stands as a premier hub for healthcare and professional education in Andhra Pradesh. We nurture skilled, ethical professionals across Pharmacy, Nursing, Physiotherapy, Allied Health Sciences, and Management through experienced faculty, modern research laboratories, and strong clinical hospital partnerships.",
+    "SIMS Group of Institutions stands as a premier hub for healthcare and professional education in Andhra Pradesh. We nurture skilled, ethical professionals across Pharmacy, Nursing, Physiotherapy, Allied Health Sciences, and Management through experienced faculty, modern research laboratories, and strong clinical hospital partnerships.",
   extendedParagraphs: [
-    "Established with a commitment to quality higher education, SIMS University of Allied Health Sciences offers career-focused undergraduate, postgraduate, and clinical programs in a vibrant, student-centered campus in Mangaldas Nagar, Guntur.",
+    "Established with a commitment to quality higher education, SIMS Group of Institutions offers career-focused undergraduate, postgraduate, and clinical programs in a vibrant, student-centered campus in Mangaldas Nagar, Guntur.",
     "Across Pharmacy, Nursing, Physiotherapy, Allied Health Sciences, and Management, SIMS combines rigorous academic instruction with well-equipped laboratories, digital libraries, clinical hospital tie-ups, and active placement support.",
     "Our faculty mentor students not only for university examinations and research, but also for ethical leadership and lifelong service to society.",
   ],
   campusImage: "/src/assets/images/hero_sims_campus_aerial_1797070182033.jpg",
   secondaryImage: "/src/assets/images/card_university_library_life_1797070184501.jpg",
   vision:
-    "To emerge as a premier university of excellence in allied health, pharmaceutical, nursing, and management education, producing competent and compassionate professionals for global healthcare.",
+    "To emerge as a premier group of institutions of excellence in allied health, pharmaceutical, nursing, and management education, producing competent and compassionate professionals for global healthcare.",
   mission:
     "To deliver outcome-based education supported by modern laboratories, clinical partnerships, dedicated faculty mentorship, and ethical values that empower every learner.",
   objectives: [
@@ -157,8 +157,8 @@ export const SCHOOLS: School[] = [
   {
     id: 1,
     category: "Pharmacy",
-    title: "School of Pharmaceutical Sciences",
-    shortTitle: "Pharmaceutical Sciences",
+    title: "SIMS College of Pharmacy",
+    shortTitle: "Pharmacy",
     content: "B.Pharm, M.Pharm & Pharm.D programs approved by PCI & AICTE.",
     image: "/src/assets/images/card_pharmacy_research_lab_1797070181740.jpg",
     highlights: ["PCI & AICTE Approved", "Pharmacognosy & Analytical Labs", "Clinical Pharmacy Rotations"],
@@ -166,8 +166,8 @@ export const SCHOOLS: School[] = [
   {
     id: 2,
     category: "Physiotherapy",
-    title: "School of Physiotherapy",
-    shortTitle: "Physiotherapy & Rehab",
+    title: "SIMS College of Physiotherapy",
+    shortTitle: "Physiotherapy",
     content: "BPT & MPT clinical training with modern rehabilitation facilities.",
     image: "/src/assets/images/card_physiotherapy_rehab_1797070182135.jpg",
     highlights: ["IAP & University Affiliated", "Orthopedics, Neurology & Cardio-Pulmonary", "Laser & Electrotherapy Labs"],
@@ -175,8 +175,8 @@ export const SCHOOLS: School[] = [
   {
     id: 3,
     category: "Nursing",
-    title: "School of Nursing Sciences",
-    shortTitle: "Nursing & Clinical Care",
+    title: "SIMS College of Nursing",
+    shortTitle: "Nursing",
     content: "B.Sc Nursing & GNM programs recognized by INC & APNMC.",
     image: "/src/assets/images/card_clinical_hospital_care_1797070182397.jpg",
     highlights: ["INC & APNMC Recognized", "Bedside Multi-Specialty Hospital Training", "CPR & Clinical Simulation"],
@@ -184,7 +184,7 @@ export const SCHOOLS: School[] = [
   {
     id: 4,
     category: "Allied Health",
-    title: "School of Allied Health Sciences",
+    title: "SIMS College of Allied Health Sciences",
     shortTitle: "Allied Health Sciences",
     content: "Medical Lab Technology, Nutrition, Imaging & Clinical Care.",
     image: "/src/assets/images/hero_sims_campus_aerial_1797070182033.jpg",
@@ -193,7 +193,7 @@ export const SCHOOLS: School[] = [
   {
     id: 5,
     category: "Management",
-    title: "School of Healthcare Management",
+    title: "SIMS Institute of Healthcare Management",
     shortTitle: "Healthcare Management",
     content: "Industry-aligned MBA & Hospital Administration programs.",
     image: "/src/assets/images/card_university_library_life_1797070184501.jpg",
@@ -386,8 +386,8 @@ export const RESEARCH_HIGHLIGHTS = {
 } as const;
 
 export const LEADERSHIP_MESSAGE = {
-  title: "Message from the Founder & Chancellor",
-  role: "Founder & Chancellor, SIMS University of Allied Health Sciences",
+  title: "Message from the Founder",
+  role: "Founder, SIMS Group of Institutions",
   image: "/images/founder.jpg",
   excerpt:
     "Education is the most powerful foundation we can offer the next generation. Our vision is to build a center of academic excellence where students from every background receive world-class healthcare and professional training.",
@@ -407,15 +407,15 @@ export const ADMISSIONS_STEPS = [
   },
   {
     step: 2,
-    title: "Counselling",
-    description:
-      "Connect with our academic counselors to discuss eligibility, AP EAPCET / ECET / PGECET / ICET ranks, and career pathways.",
-  },
-  {
-    step: 3,
     title: "Program Selection",
     description:
       "Choose your discipline across Pharmacy, Nursing, Physiotherapy, Allied Health Sciences, or Healthcare Management.",
+  },
+  {
+    step: 3,
+    title: "Counselling",
+    description:
+      "Connect with our academic counselors to discuss eligibility, AP EAPCET / ECET / PGECET / ICET ranks, and career pathways.",
   },
   {
     step: 4,
@@ -470,7 +470,7 @@ export const NEWS_EVENTS: NewsItem[] = [
     excerpt:
       "Graduates from Pharmacy, Physiotherapy, Nursing, and Management received their degrees alongside university rank gold medals.",
     paragraphs: [
-      "SIMS University of Allied Health Sciences celebrated Graduation Day 2025 with graduates from Pharmacy, Physiotherapy, Nursing, and Management receiving their degrees in the presence of esteemed academic leaders and proud parents.",
+      "SIMS Group of Institutions celebrated Graduation Day 2025 with graduates from Pharmacy, Physiotherapy, Nursing, and Management receiving their degrees in the presence of esteemed academic leaders and proud parents.",
       "Gold medals and merit certificates were awarded to university rank holders for their outstanding academic performance and clinical dedication.",
     ],
   },
@@ -485,7 +485,7 @@ export const NEWS_EVENTS: NewsItem[] = [
     excerpt:
       "Researchers, industry experts, and scholars convened to discuss clinical research, formulation development, and regulatory science.",
     paragraphs: [
-      "The School of Pharmaceutical Sciences hosted a national-level seminar bringing together researchers, industry experts, and students to discuss clinical research, formulation development, and regulatory science.",
+      "SIMS College of Pharmacy hosted a national-level seminar bringing together researchers, industry experts, and students to discuss clinical research, formulation development, and regulatory science.",
     ],
   },
   {
@@ -534,9 +534,9 @@ export const NEWS_EVENTS: NewsItem[] = [
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   { src: "/assets/aistudio/image_29bffac9.png", category: "Campus", caption: "SIMS Group of Institutions — Main Entrance, Guntur" },
-  { src: "/src/assets/images/hero_sims_campus_aerial_1797070182033.jpg", category: "Campus", caption: "SIMS University Central Courtyard & Academic Complex" },
-  { src: "/src/assets/images/hero_sims_entrance_avenue_1797070181640.jpg", category: "Campus", caption: "University Grand Archway & Palm Boulevard" },
-  { src: "/src/assets/images/card_pharmacy_research_lab_1797070181740.jpg", category: "Labs", caption: "School of Pharmacy — Analytical Research Laboratory" },
+  { src: "/src/assets/images/hero_sims_campus_aerial_1797070182033.jpg", category: "Campus", caption: "SIMS Group of Institutions — Central Courtyard & Academic Complex" },
+  { src: "/src/assets/images/hero_sims_entrance_avenue_1797070181640.jpg", category: "Campus", caption: "Campus Grand Archway & Palm Boulevard" },
+  { src: "/src/assets/images/card_pharmacy_research_lab_1797070181740.jpg", category: "Labs", caption: "SIMS College of Pharmacy — Analytical Research Laboratory" },
   { src: "/src/assets/images/card_clinical_hospital_care_1797070182397.jpg", category: "Labs", caption: "Clinical Training & Teaching Hospital Rotations" },
   { src: "/src/assets/images/card_physiotherapy_rehab_1797070182135.jpg", category: "Labs", caption: "Physiotherapy & Rehabilitation Clinical Studio" },
   { src: "/src/assets/images/card_university_library_life_1797070184501.jpg", category: "Campus", caption: "SIMS Central Health Sciences Library" },
@@ -548,7 +548,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 export const FAQS: FaqItem[] = [
   {
     id: 1,
-    question: "How can I apply for admission at SIMS University of Allied Health Sciences?",
+    question: "How can I apply for admission at SIMS Group of Institutions?",
     answer:
       "You can submit an enquiry using our Admissions Open form, use the Contact Us section on this page, or visit the SIMS Admissions Office at Mangaldas Nagar, Guntur with your academic certificates.",
   },
@@ -556,7 +556,7 @@ export const FAQS: FaqItem[] = [
     id: 2,
     question: "Are the programs approved by national regulatory bodies?",
     answer:
-      "Yes. Depending on the program, our schools are approved by AICTE, PCI, INC, APNMC, and IAP norms, and affiliated to Acharya Nagarjuna University (ANU) and Dr. NTR University of Health Sciences.",
+      "Yes. Depending on the program, our constituent colleges are approved by AICTE, PCI, INC, APNMC, and IAP norms, and affiliated to Acharya Nagarjuna University (ANU) and Dr. NTR University of Health Sciences.",
   },
   {
     id: 3,
@@ -593,7 +593,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   {
     id: 1,
     title: "Professor / Associate Professor — Pharmacy (Pharmaceutics & Pharmacology)",
-    department: "School of Pharmaceutical Sciences",
+    department: "SIMS College of Pharmacy",
     qualifications: [
       "M.Pharm / Ph.D in relevant specialization as per PCI & AICTE norms.",
       "Strong record of academic teaching, research guidance, and publications.",
@@ -602,7 +602,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   {
     id: 2,
     title: "Assistant Professor — Physiotherapy (Orthopedics / Neurology)",
-    department: "School of Physiotherapy",
+    department: "SIMS College of Physiotherapy",
     qualifications: [
       "MPT in Orthopedics or Neurology with valid IAP registration.",
       "Clinical supervision and bedside teaching experience preferred.",
@@ -611,7 +611,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   {
     id: 3,
     title: "Nursing Tutor / Clinical Instructor",
-    department: "School of Nursing Sciences",
+    department: "SIMS College of Nursing",
     qualifications: [
       "M.Sc Nursing or B.Sc Nursing with clinical experience and valid APNMC registration.",
     ],

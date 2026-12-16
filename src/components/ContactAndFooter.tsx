@@ -54,8 +54,8 @@ export function ContactAndFooter({ onOpenModal }: ContactAndFooterProps) {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Clean Gold-Rimmed Curved Transition Separating Student Corner Green from Warm Espresso Contact Us */}
-      <div className="relative h-8 w-full bg-[#0B2E1B]">
+      {/* Clean Gold-Rimmed Curved Transition Separating Alabaster Student Corner from Warm Espresso Contact Us */}
+      <div className="relative h-8 w-full bg-[#F3EBD8]">
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 48"
@@ -222,7 +222,7 @@ export function ContactAndFooter({ onOpenModal }: ContactAndFooterProps) {
                   </a>
 
                   <iframe
-                    title="SIMS University of Allied Health Sciences, Mangaldas Nagar, Guntur Map"
+                    title="SIMS Group of Institutions, Mangaldas Nagar, Guntur Map"
                     src={SIMS_CONTACT.mapEmbedUrl}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
@@ -413,17 +413,19 @@ export function ContactAndFooter({ onOpenModal }: ContactAndFooterProps) {
             {/* Brand Column */}
             <div className="lg:col-span-4 lg:pr-6">
               <a href="#top" className="inline-flex items-center gap-3.5">
-                <img
-                  src={SIMS_CONTACT.emblem}
-                  alt="SIMS University Official Emblem"
-                  className="h-14 w-14 rounded-full object-cover ring-2 ring-[#E8D29B]/80 shadow-md"
-                />
+                <div className="flex h-16 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E8D29B]/80 bg-white p-1 shadow-md">
+                  <img
+                    src={SIMS_CONTACT.emblem}
+                    alt="SIMS Group of Institutions Official Emblem"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
                 <div className="leading-none">
                   <span className="block font-editorial text-2xl font-bold text-[#FCF9F2]">
                     SIMS
                   </span>
                   <span className="mt-1 block text-[10px] font-semibold tracking-[0.15em] text-[#E8D29B] uppercase">
-                    University of Allied Health Sciences
+                    Group of Institutions
                   </span>
                 </div>
               </a>
@@ -653,8 +655,7 @@ export function ContactAndFooter({ onOpenModal }: ContactAndFooterProps) {
 
           <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#E8D29B]/35 pt-6 text-xs text-[#FCF9F2]/85 sm:flex-row">
             <p>
-              © {new Date().getFullYear()} SIMS University of Allied Health Sciences. All
-              Rights Reserved.
+              © {new Date().getFullYear()} SIMS Group of Institutions. All Rights Reserved.
             </p>
             <p className="font-medium text-[#FCF9F2]">{SIMS_CONTACT.cityState}</p>
           </div>
