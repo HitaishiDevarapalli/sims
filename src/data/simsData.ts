@@ -72,7 +72,7 @@ export const SIMS_CONTACT = {
   cityState: "Guntur, Andhra Pradesh, India",
   mapEmbedUrl:
     "https://www.google.com/maps?q=SIMS+College+Guntur+Andhra+Pradesh&output=embed",
-  emblem: "/images/sims-group-logo.jpg",
+  emblem: "/assets/aistudio/image_3e6e6d86.png",
   social: {
     facebook: "https://www.facebook.com/",
     linkedin: "https://www.linkedin.com/",
@@ -395,6 +395,42 @@ export const LEADERSHIP_MESSAGE = {
     "Education is the most powerful foundation we can offer the next generation. When we founded SIMS, our vision was to build a center of academic excellence where students from every background receive world-class healthcare and professional training.",
     "Over the years, thousands of SIMS graduates have gone on to serve in leading hospitals, pharmaceutical research centers, universities, and healthcare organizations across India and abroad.",
     "We remain dedicated to fostering curiosity, integrity, and compassion in every student who walks through our doors.",
+  ],
+} as const;
+
+export const MANAGING_DIRECTORS = {
+  sectionEyebrow: "Stewardship & Educational Governance",
+  sectionTitleLead: "Visionaries",
+  sectionTitleAccent: "Behind SIMS",
+  leadStatement:
+    "A dedicated leadership committed to academic integrity, innovation and the holistic development of every student.",
+  sharedHeading: "Guided Together as Husband & Wife",
+  sharedMessage:
+    "Working side by side as husband and wife, Bheemanadham Bharath Reddy and Dr. B. Siva Sireesha steer the SIMS Group of Institutions (Southern Institute of Medical Sciences) with a unified dedication to healthcare education, modern clinical training, and student mentorship across Guntur, Andhra Pradesh.",
+  campusWatermark: "/assets/aistudio/image_29bffac9.png",
+  leaders: [
+    {
+      id: "bharath-reddy",
+      name: "Bheemanadham Bharath Reddy",
+      knownAs: "Bharath Reddy",
+      role: "Director & Managing Director",
+      institution: "SIMS Group of Institutions",
+      image: "/assets/aistudio/image_a1d96063.png",
+      bio: "An educator and academic leader based in Guntur, Andhra Pradesh, dedicated to advancing Pharmacy, Nursing, Physiotherapy, Allied Health Sciences, and Management education through modern laboratories, teaching hospital tie-ups, and career readiness.",
+      quote:
+        "Our responsibility as educators is to pair disciplined academics with real clinical exposure so every student steps forward with confidence and purpose.",
+    },
+    {
+      id: "siva-sireesha",
+      name: "Dr. B. Siva Sireesha",
+      knownAs: "Dr. B. Siva Sireesha",
+      role: "Founder, Secretary & Correspondent",
+      institution: "SIMS Group of Institutions (Southern Institute of Medical Sciences)",
+      image: "/assets/aistudio/image_b7e12c19.png",
+      bio: "Wife of Bheemanadham Bharath Reddy and guiding pillar of SIMS in Guntur, Andhra Pradesh, overseeing academic governance, institutional quality, faculty mentorship, and a nurturing campus environment that shapes compassionate healthcare professionals.",
+      quote:
+        "Together we nurture every SIMS campus as a home of learning—where ethical values, clinical competence, and personal care empower students to serve society.",
+    },
   ],
 } as const;
 

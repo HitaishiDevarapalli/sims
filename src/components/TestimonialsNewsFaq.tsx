@@ -350,13 +350,11 @@ export function TestimonialsNewsFaq({ onOpenModal }: TestimonialsNewsFaqProps) {
                   <span className="text-[10.5px] font-semibold tracking-[0.22em] text-[#E8D29B]">
                     Admissions Concierge
                   </span>
-                  <div className="flex h-9 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#E6C87E]/65 bg-white p-0.5 shadow-xs">
-                    <img
-                      src={SIMS_CONTACT.emblem}
-                      alt="SIMS Crest"
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
+                  <img
+                    src={SIMS_CONTACT.emblem}
+                    alt="SIMS Crest"
+                    className="h-10 w-auto shrink-0 object-contain drop-shadow-[0_2px_8px_rgba(4,14,8,0.45)]"
+                  />
                 </div>
 
                 <h3 className="mt-2 font-editorial text-3xl font-semibold leading-tight text-[#FCF9F2]">

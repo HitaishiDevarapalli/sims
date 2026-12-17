@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { ArrowRight, Compass, Images, Quote } from "lucide-react";
 import { motion } from "motion/react";
-import { LEADERSHIP_MESSAGE, SIMS_CONTACT } from "../data/simsData";
+import { LEADERSHIP_MESSAGE, MANAGING_DIRECTORS, SIMS_CONTACT } from "../data/simsData";
 import { Reveal } from "./Reveal";
 import type { ModalKind } from "./Navbar";
 
@@ -40,6 +40,9 @@ const CAMPUS_AMENITIES = [
 ] as const;
 
 export function LeadershipAndCampus({ onOpenModal }: LeadershipAndCampusProps) {
+  const [selectedLeaderIndex, setSelectedLeaderIndex] = useState(0);
+  const activeLeader = MANAGING_DIRECTORS.leaders[selectedLeaderIndex];
+
   return (
     <div>
       {/* SECTION A: Dedicated Standalone Message from the Founder Showcase (Deep Forest Emerald & Champagne Gold) */}
@@ -86,13 +89,11 @@ export function LeadershipAndCampus({ onOpenModal }: LeadershipAndCampusProps) {
                         SIMS Group of Institutions · Guntur
                       </p>
                     </div>
-                    <div className="flex h-11 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E6C87E]/65 bg-white p-0.5 shadow-sm">
-                      <img
-                        src={SIMS_CONTACT.emblem}
-                        alt="SIMS Crest"
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
+                    <img
+                      src={SIMS_CONTACT.emblem}
+                      alt="SIMS Crest"
+                      className="h-12 w-auto shrink-0 object-contain drop-shadow-[0_4px_10px_rgba(4,14,8,0.5)]"
+                    />
                   </div>
                 </div>
               </Reveal>
@@ -141,6 +142,222 @@ export function LeadershipAndCampus({ onOpenModal }: LeadershipAndCampusProps) {
                   </button>
                 </div>
               </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION B: Dedicated Managing Leadership — "Visionaries Behind SIMS" Architectural Espresso & Gold Showcase */}
+      <section
+        id="directors"
+        className="relative overflow-hidden border-b border-[#DFC076]/50 espresso-panel-mesh py-20 text-[#FCF9F2] lg:py-26"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hero-vertical-sheen opacity-35"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+          <Reveal direction="up">
+            {/* Heroic Dark Espresso & Brushed Champagne-Gold Architectural Frame */}
+            <div className="visionaries-stage relative overflow-hidden rounded-3xl border border-[#DFC076]/60">
+              {/* Softly Blended Bottom-Left Campus Facade Silhouette */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 left-0 h-56 w-full max-w-[460px] overflow-hidden opacity-25 mix-blend-luminosity sm:h-64"
+              >
+                <img
+                  src={MANAGING_DIRECTORS.campusWatermark}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="h-full w-full object-cover object-bottom sepia-[0.65] contrast-115"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#1D1008]/35 via-[#25140B]/78 to-[#25140B]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-transparent via-transparent to-[#23130A]" />
+              </div>
+
+              {/* Upper-Right Brushed Metallic Gold Diagonal Beam */}
+              <div
+                aria-hidden="true"
+                className="visionaries-gold-ribbon pointer-events-none absolute -top-2 right-0 hidden h-[86%] w-[64%] opacity-90 md:block"
+              />
+
+              <div className="relative z-10 grid items-stretch md:grid-cols-12">
+                {/* Left 5 Cols: Visionaries Behind SIMS Editorial Lead */}
+                <div className="flex flex-col justify-center px-7 py-10 sm:px-10 md:col-span-5 md:py-14 lg:px-12">
+                  <span className="text-[11px] font-bold tracking-[0.22em] text-[#E8D29B] uppercase">
+                    {MANAGING_DIRECTORS.sectionEyebrow}
+                  </span>
+
+                  <h2 className="mt-3 font-editorial text-5xl font-semibold leading-[0.98] tracking-tight text-[#FCF9F2] sm:text-[3.4rem] lg:text-[3.85rem]">
+                    {MANAGING_DIRECTORS.sectionTitleLead}
+                    <span className="block text-[#E9C97C]">
+                      {MANAGING_DIRECTORS.sectionTitleAccent}
+                    </span>
+                  </h2>
+
+                  {/* Glowing Champagne Hairline */}
+                  <div className="mt-6 h-[1.5px] w-28 bg-gradient-to-r from-[#F4DF9F] via-[#DFB963] to-transparent" />
+
+                  <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#EFE8D8]/92 sm:text-[15.5px]">
+                    {MANAGING_DIRECTORS.leadStatement}
+                  </p>
+
+                  <div className="mt-7 h-[2px] w-10 bg-[#E6C473]" />
+                </div>
+
+                {/* Right 7 Cols: Diagonal Slanted Dual Portraits + Overlapping Espresso Gold Plaques */}
+                <div className="relative flex flex-col justify-end pt-4 md:col-span-7 md:pt-8">
+                  {/* Angled Dual Portraits Grid */}
+                  <div className="relative flex flex-col gap-4 px-5 md:h-[460px] md:flex-row md:gap-0 md:px-0 lg:h-[500px]">
+                    {MANAGING_DIRECTORS.leaders.map((leader, idx) => {
+                      const isFirst = idx === 0;
+                      const isSelected = selectedLeaderIndex === idx;
+                      return (
+                        <button
+                          key={leader.id}
+                          type="button"
+                          onClick={() => setSelectedLeaderIndex(idx)}
+                          aria-pressed={isSelected}
+                          className={`group relative overflow-hidden text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E1AC] ${
+                            isFirst
+                              ? "h-80 rounded-2xl border border-[#DFC076]/55 md:z-10 md:h-full md:w-[56%] md:-mr-[9%] md:rounded-none md:border-none"
+                              : "h-80 rounded-2xl border border-[#DFC076]/55 md:z-20 md:h-full md:w-[53%] md:rounded-none md:border-none"
+                          }`}
+                        >
+                          {/* Brushed Gold Backing Edge Layer (Visible as Crisp Slanted Seam on Desktop) */}
+                          <div
+                            className={`h-full w-full bg-gradient-to-b from-[#F5E0A5] via-[#C89B42] to-[#74511D] md:p-[2px] ${
+                              isFirst ? "visionaries-panel-left" : "visionaries-panel-right"
+                            }`}
+                          >
+                            <div
+                              className={`relative h-full w-full overflow-hidden bg-[#ECE2D0] ${
+                                isFirst ? "visionaries-panel-left" : "visionaries-panel-right"
+                              }`}
+                            >
+                              <img
+                                src={leader.image}
+                                alt={`${leader.name} — ${leader.role}`}
+                                referrerPolicy="no-referrer"
+                                loading="lazy"
+                                className={`h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                                  isFirst ? "object-[50%_10%]" : "object-[46%_12%]"
+                                }`}
+                              />
+                              {/* Bottom Scrim Blending Portraits Smoothly into Plaques */}
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#1E1109]/85 via-[#1E1109]/30 to-transparent"
+                              />
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Overlapping Dual Espresso-Gold Nameplate Plaques */}
+                  <div className="relative z-30 -mt-12 grid grid-cols-1 gap-3 px-4 pb-5 sm:grid-cols-2 sm:px-6 md:-mt-20 md:pl-2 md:pr-6">
+                    {MANAGING_DIRECTORS.leaders.map((leader, idx) => {
+                      const isSelected = selectedLeaderIndex === idx;
+                      return (
+                        <button
+                          key={leader.id}
+                          type="button"
+                          onClick={() => setSelectedLeaderIndex(idx)}
+                          className={`visionaries-plaque rounded-2xl border px-4 py-3.5 text-center transition-all duration-200 cursor-pointer ${
+                            isSelected
+                              ? "border-[#F4E1AC] ring-1 ring-[#E9C97C]/60"
+                              : "border-[#DFC076]/55 hover:border-[#F4E1AC]/90"
+                          }`}
+                        >
+                          <p className="font-editorial text-xl font-bold leading-tight text-[#F0D38A] sm:text-[1.35rem]">
+                            {leader.name}
+                          </p>
+                          <p className="mt-1 text-[10.5px] font-bold tracking-[0.14em] text-[#FCF9F2]/90 uppercase">
+                            {leader.role}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Below-Stage Typographic Husband & Wife Joint Stewardship & Profile Ledger */}
+          <div className="mt-8 grid items-stretch gap-6 lg:grid-cols-12">
+            {/* Joint Stewardship Narrative (Left 5 cols) */}
+            <div className="flex flex-col justify-between rounded-2xl border border-[#DFC076]/30 bg-[#1B0F08]/55 p-6 lg:col-span-5 lg:p-7">
+              <div>
+                <span className="text-[11px] font-bold tracking-[0.2em] text-[#E8D29B] uppercase">
+                  United Educational Stewardship
+                </span>
+                <h3 className="mt-2 font-editorial text-2xl font-semibold text-[#F4E1AC] sm:text-[1.75rem]">
+                  {MANAGING_DIRECTORS.sharedHeading}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#EFE8D8]/88">
+                  {MANAGING_DIRECTORS.sharedMessage}
+                </p>
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#E6C87E]/20 pt-4 text-xs text-[#E8D29B]/85">
+                <span>SIMS Group of Institutions</span>
+                <span aria-hidden="true">·</span>
+                <span>Southern Institute of Medical Sciences</span>
+                <span aria-hidden="true">·</span>
+                <span>Guntur, AP</span>
+              </div>
+            </div>
+
+            {/* Active Selected Director Educational Focus & Quote (Right 7 cols) */}
+            <div className="flex flex-col justify-between rounded-2xl border border-[#DFC076]/40 bg-[#FFFDF9] p-6 text-[#14251C] shadow-[0_18px_40px_rgba(12,6,2,0.3)] lg:col-span-7 lg:p-7">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5D6B6] pb-3.5">
+                  <div>
+                    <span className="text-[11px] font-bold tracking-[0.18em] text-[#8A5422] uppercase">
+                      {activeLeader.role}
+                    </span>
+                    <h3 className="mt-0.5 font-editorial text-2xl font-bold text-[#0C351E]">
+                      {activeLeader.name}
+                    </h3>
+                  </div>
+
+                  {/* Clean Selector Switch Between Husband & Wife */}
+                  <div className="flex items-center gap-1 rounded-full border border-[#DFC99B] bg-[#FAF4E5] p-1">
+                    {MANAGING_DIRECTORS.leaders.map((leader, idx) => (
+                      <button
+                        key={leader.id}
+                        type="button"
+                        onClick={() => setSelectedLeaderIndex(idx)}
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                          selectedLeaderIndex === idx
+                            ? "bg-[#0E3F24] text-[#FCF9F2] shadow-xs"
+                            : "text-[#5B4837] hover:text-[#0C351E]"
+                        }`}
+                      >
+                        {leader.knownAs}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#3E352B]">
+                  {activeLeader.bio}
+                </p>
+              </div>
+
+              <div className="mt-5 rounded-xl border border-[#E5D6B6] bg-[#FAF4E5] px-4 py-3.5">
+                <div className="flex items-start gap-2.5">
+                  <Quote className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6A2C]" />
+                  <p className="font-editorial text-[16px] italic leading-snug text-[#18291E]">
+                    {activeLeader.quote}”
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

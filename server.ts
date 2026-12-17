@@ -17,6 +17,9 @@ VERIFIED INSTITUTION DETAILS:
 - Address: Mangaldas Nagar, Guntur - 522001, Andhra Pradesh, India
 - Admissions Phone: +91 863 229 1234
 - Admissions Email: admissions@simscollege.ac.in
+- Institutional Leadership (Education-Focused):
+  * Bheemanadham Bharath Reddy: Educator based in Guntur, Andhra Pradesh; Director & Managing Director of SIMS Group of Institutions.
+  * Dr. B. Siva Sireesha: Founder, Secretary & Correspondent of SIMS Group of Institutions (Southern Institute of Medical Sciences), Guntur, Andhra Pradesh; together with her husband Bheemanadham Bharath Reddy, she guides SIMS's academic vision, governance, and clinical education initiatives.
 - Key Verified Statistics:
   * 25+ Years of Academic Legacy
   * 15+ Allied Health & Degree Programs
@@ -84,7 +87,7 @@ async function startServer() {
 
   // Serve the official SIMS emblem for default browser /favicon.ico requests (prevents 404 console error)
   app.get("/favicon.ico", (_req, res) => {
-    res.sendFile(path.resolve(__dirname, "public/images/sims-group-logo.jpg"));
+    res.sendFile(path.resolve(__dirname, "public/assets/aistudio/image_3e6e6d86.png"));
   });
 
   // Verified SIMS AI Assistant endpoint powered by server-side Gemini API

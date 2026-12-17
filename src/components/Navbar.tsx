@@ -77,6 +77,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
         { label: "Institutional Heritage", href: "#about" },
         { label: "Vision & Mission", href: "#about" },
         { label: "Founder's Message", href: "#leadership" },
+        { label: "Managing Directors", href: "#directors" },
         { label: "Approvals & Affiliations", href: "#approvals" },
         { label: "Careers at SIMS", action: () => onOpenModal("careers") },
       ],
@@ -225,7 +226,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             <img
               src={SIMS_CONTACT.emblem}
               alt="SIMS Group of Institutions Emblem"
-              className="h-13 w-auto object-contain mix-blend-multiply drop-shadow-[0_2px_4px_rgba(12,48,28,0.14)] sm:h-14"
+              className="h-13 w-auto object-contain drop-shadow-[0_2px_6px_rgba(12,48,28,0.18)] sm:h-14"
             />
             <div className="flex flex-col leading-none">
               <span className="font-editorial text-2xl font-bold tracking-tight text-[#0F3D24]">

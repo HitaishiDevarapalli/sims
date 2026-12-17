@@ -348,13 +348,11 @@ export function SimsChatbot({ onOpenModal }: SimsChatbotProps) {
             <div className="relative hero-forest-mesh px-5 pb-3 pt-4 text-[#FCF9F2]">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#D2AC58]/80 bg-white p-0.5 shadow-sm">
-                    <img
-                      src={SIMS_CONTACT.emblem}
-                      alt="SIMS Group of Institutions Emblem"
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
+                  <img
+                    src={SIMS_CONTACT.emblem}
+                    alt="SIMS Group of Institutions Emblem"
+                    className="h-10 w-auto shrink-0 object-contain drop-shadow-[0_2px_6px_rgba(4,14,8,0.45)]"
+                  />
                   <div>
                     <h3 className="font-editorial text-base font-bold leading-tight text-[#FCF9F2]">
                       SIMS Assistant

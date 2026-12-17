@@ -40,12 +40,12 @@ export function AffiliationsCarousel() {
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-4 rounded-full bg-[#D2AC58]/14 blur-2xl"
                 />
-                <div className="relative flex h-56 w-48 items-center justify-center overflow-hidden rounded-3xl border-2 border-[#E8D29B]/85 bg-white p-3.5 shadow-[0_20px_50px_rgba(5,20,11,0.5)] sm:h-64 sm:w-52">
+                <div className="relative flex h-60 w-48 items-center justify-center sm:h-68 sm:w-52">
                   <img
                     src={SIMS_CONTACT.emblem}
                     alt="SIMS Group of Institutions Official Emblem"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-contain drop-shadow-[0_18px_36px_rgba(4,12,8,0.65)]"
                   />
                 </div>
               </motion.div>

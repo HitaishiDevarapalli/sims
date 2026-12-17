@@ -413,13 +413,11 @@ export function ContactAndFooter({ onOpenModal }: ContactAndFooterProps) {
             {/* Brand Column */}
             <div className="lg:col-span-4 lg:pr-6">
               <a href="#top" className="inline-flex items-center gap-3.5">
-                <div className="flex h-16 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E8D29B]/80 bg-white p-1 shadow-md">
-                  <img
-                    src={SIMS_CONTACT.emblem}
-                    alt="SIMS Group of Institutions Official Emblem"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
+                <img
+                  src={SIMS_CONTACT.emblem}
+                  alt="SIMS Group of Institutions Official Emblem"
+                  className="h-16 w-auto shrink-0 object-contain drop-shadow-[0_4px_12px_rgba(4,14,8,0.55)]"
+                />
                 <div className="leading-none">
                   <span className="block font-editorial text-2xl font-bold text-[#FCF9F2]">
                     SIMS
